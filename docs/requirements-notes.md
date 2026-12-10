@@ -791,3 +791,16 @@ Folder `docs/reference/` (exact copy of the pasted data):
 ### Requirements
 - New app: **"Copy Graph Data"** button per chart that puts the same text on the clipboard → user's Excel keeps working.
 - Also "Export to Excel": fill tables PreWeight_n / PreHead_n / PreSurveyHTC directly (later).
+
+### PreDrill vs PostDrill (user explanation)
+- **PreDrill** = tension sim with the **planned** survey (well plan) and planned TD – done before the job.
+- **PostDrill** = the **same tension sim**, but re-run with the **actual survey** (more realistic: the well may
+  be drilled to a different depth / path than planned). Results pasted into PostWeight_n / PostHead_n /
+  PostSurveyHTC tables on the PostDrill sheet.
+- The PostDrill report is shown on the **"PostDrill tension sim"** sheet.
+- (ActualRIH / ActualPOOH tables and the "Actual tension" sheet = real tension from the job – not explained yet.)
+
+Requirements idea:
+- One job can hold **two surveys: Plan and Actual**. Same runs/tool strings/mud → switch survey and recalc
+  (no re-entering data). Optionally overlay PreDrill vs PostDrill curves on the same chart.
+- "Copy Graph Data" output must work for both (PreWeight/PreHead and PostWeight/PostHead tables).
