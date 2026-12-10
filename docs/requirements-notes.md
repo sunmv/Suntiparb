@@ -804,3 +804,17 @@ Requirements idea:
 - One job can hold **two surveys: Plan and Actual**. Same runs/tool strings/mud → switch survey and recalc
   (no re-entering data). Optionally overlay PreDrill vs PostDrill curves on the same chart.
 - "Copy Graph Data" output must work for both (PreWeight/PreHead and PostWeight/PostHead tables).
+
+### Actual tension (real logging data)
+- **Not from the tension sim.** Exported from the real logging job: **depth + surface tension**.
+- Purpose: **overlay** on PreDrill and PostDrill sim curves to see how accurate the tension sim is.
+- In the worksheet: sheet "Actual tension", table **ActualTension** with columns
+  **Grp** (MAIN / CBL), **Run** (1–4), **Dir** (POOH / RIH), **Sec**, **DEPT** (m), **TENS** (lbf); ~10 m depth step.
+  Example in the file: MAIN run 1 POOH 20–3340 m (max ~7823 lbf), RIH 80–3490 m (max ~1821 lbf).
+  (Runs 2–4 and CBL rows look like copies/template data – to confirm.)
+- PostDrill sheet tables ActualRIH_n / ActualPOOH_n (Depth, Tension) feed the overlay charts.
+
+Requirements:
+- Import actual tension (depth, tension, RIH/POOH) from the logging export file and overlay it on the
+  PreDrill / PostDrill charts; show difference (sim vs actual) – useful to tune friction.
+- Open: what file format does the logging system export (LAS, CSV, ASCII)? Sample file needed.
