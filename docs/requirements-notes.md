@@ -862,3 +862,13 @@ Requirements:
 - Import: existing 6 strings (already in notes); later from LAS comment block (tool, weight lbs, length m)
   and/or the WLI export.
 - Units: weight kg or lbs, length m, OD mm (or in).
+
+### Tool string editor – user answers
+1. **Tool data source:** taken from the real logging tool (weight, length, OD). The tool **serial number
+   is not needed** – it does not affect the tension calculation.
+2. **Jewelry** (wheels, standoffs, decentralisers, sleeves) stays as **separate rows** in the tool string,
+   like the old app (e.g. "HRCH2 I-Wheel Assembly"). Each jewelry row needs a type so friction is applied.
+3. **Per engineer:** each engineer edits his own tool strings on his laptop, and can **export / import** them
+   (file) to share with another laptop. No shared central database needed.
+   → App stores data locally on the laptop (works offline); export/import as a single file
+   (tool library + tool strings; later also cables, fluids, wells).
