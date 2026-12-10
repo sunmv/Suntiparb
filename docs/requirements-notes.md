@@ -843,3 +843,22 @@ actual run used HQC-HDSN-HSDL-HWST-MFT-JAR string, 1.49 SG):
 Requirements:
 - Import LAS 2.0 (DEPT + TENSION), RIH/POOH chosen by user or detected, overlay on PreDrill/PostDrill charts.
 - Optional: pre-fill job data from the LAS header.
+
+---
+
+## 8. Tool string (tool diagram) editor – NEW APP REQUIREMENT
+User: tool strings must be **editable in the new app** (cannot rely on fixed strings from WLI), because:
+- the client sometimes asks for adjustments, e.g. **combining tool strings**;
+- **new tools** arrive.
+
+Requirements:
+- **Tool library:** individual tools (name, OD, length, weight, type: body / wheel / standoff / decentraliser /
+  knuckle joint …). Add / edit / delete / copy a tool.
+- **Tool string builder:** add tools from the library, remove, reorder (drag up/down), change quantity,
+  live totals (weight, length, max OD).
+- **Combine strings:** append / insert a whole existing string into another.
+- Save as new string ("save as"), keep the original.
+- **Drawn diagram** to scale (OD and length), wheels/standoffs marked, depth from bottom shown.
+- Import: existing 6 strings (already in notes); later from LAS comment block (tool, weight lbs, length m)
+  and/or the WLI export.
+- Units: weight kg or lbs, length m, OD mm (or in).
