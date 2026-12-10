@@ -818,3 +818,28 @@ Requirements:
 - Import actual tension (depth, tension, RIH/POOH) from the logging export file and overlay it on the
   PreDrill / PostDrill charts; show difference (sim vs actual) – useful to tune friction.
 - Open: what file format does the logging system export (LAS, CSV, ASCII)? Sample file needed.
+
+### Actual tension export format (from INSITE) – sample: Run 1 POOH / Run 1 RIH
+- **LAS 2.0** text files (one per pass): `~Version`, `~Well Information`, `~Parameter`, `~Curve`, `~A` data.
+- Curves: **DEPT (M)**, **TENSION (lbs)**; STEP 10 m; NULL -999.25.
+  - POOH: 110 → 3910 m (~6,300–6,700 lbf near TD; overpull spikes e.g. ~3,000 lbf at 1530–1550 m,
+    12,164 lbf at 2880 m)
+  - RIH: 160 → 3910 m (~1,600–1,750 lbf near TD)
+- Header holds job info the new app could **auto-fill**: well, run number, mud density (DFD, sg), mud type,
+  BHT, bit size, casing depth/OD/weight, driller TD, KB elevation, max inclination.
+- Comment block lists the actual **tool string with weights (lbs) and lengths** (e.g. total 2099.19 lbs, 36.95 m).
+- Raw LAS files are NOT stored (contain personnel names / job number). Saved with user approval: depth +
+  tension only → `docs/reference/actual_run1_POOH.csv`, `docs/reference/actual_run1_RIH.csv`.
+
+First look – actual vs PreDrill sim Run 1 (not like-for-like: sim used T-15-HWST string, 1.48 SG, plan survey;
+actual run used HQC-HDSN-HSDL-HWST-MFT-JAR string, 1.49 SG):
+| Depth m | Actual RIH | Sim RIH | Actual POOH | Sim POOH |
+|---|---|---|---|---|
+| 1000 | 916 | 981 | 1335 | 2018 |
+| 2000 | 1244 | 1317 | 2460 | 3492 |
+| 3000 | 1488 | 1631 | 5082 | 4849 |
+| 3900 | 1633 | 1901 | 6325 | 6119 |
+
+Requirements:
+- Import LAS 2.0 (DEPT + TENSION), RIH/POOH chosen by user or detected, overlay on PreDrill/PostDrill charts.
+- Optional: pre-fill job data from the LAS header.
