@@ -881,4 +881,5 @@ Requirements:
 - Diagrams also give **max log speed per tool (fpm)** → new app can warn if cable speed > slowest tool
   (e.g. HWST 30 fpm, HSDL_M / HDSN 45 fpm, H4TG 60 fpm). **MFT Jar has no logging sensor → no speed limit**
   (the 9 fpm in INSITE was a manual entry by the user, not a real limit).
+- **Decision:** speed warning is **OFF** for now (user). Keep the max log speed data in the library only.
 - User will send the spec of each tool next.
