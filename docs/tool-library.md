@@ -7,7 +7,7 @@ Serial numbers are not stored (not needed for tension). Weights in **lbs** as on
 - *Jewelry* (overbody: standoffs, decentralisers, sleeves, pads) is a separate row attached to the tool above it.
   Its **weight is added to the total**, but its **length is NOT added** to total / accumulated length (it sits on the host tool).
 - Max OD of jewelry is the contact OD (marked * on the diagrams).
-- Max log speed (fpm) per tool; the string's max speed = slowest tool.
+- Max log speed (fpm) per tool; the string's max speed = slowest tool (tools without a logging sensor, e.g. MFT Jar, have no limit).
 
 ## 1. Tools
 
@@ -16,7 +16,7 @@ Serial numbers are not stored (not needed for tension). Weights in **lbs** as on
 | HRCH | HRCH | Hostile Releasable Cable Head | main | 101.40 | 45.99 | 2.23 | 2.750 | 69.8 | 300 | fishing neck Ø2.310 in; load cell, temperature |
 | HMSO | HMSO | Hostile Tool Metal Standoff | jewelry: standoff | 8.80 | 3.99 | 0.30 | 3.750 | 95.2 | 300 | overbody on HRCH / H4TG / HFTE |
 | HMCS | HMCS | Hostile Multi Conductor Swivel | main | 66.14 | 30.00 | 1.19 | 2.750 | 69.8 | 300 |  |
-| MFTJ | MFTJ | Impact Selector MFT Jar | main | 210.00 | 95.25 | 2.95 | 3.375 | 85.7 | 9 |  |
+| MFTJ | MFTJ | Impact Selector MFT Jar | main | 210.00 | 95.25 | 2.95 | 3.375 | 85.7 | – | no logging sensor → no speed limit (9 fpm in INSITE was a manual entry error) |
 | H4TG-B | H4TG | Hostile Quad Telemetry Gamma Sub (H4TG-B) | main | 221.00 | 100.24 | 4.20 | 3.125 | 79.4 | 60 | gamma ray |
 | H4TG-A | H4TG | Hostile Quad Telemetry Gamma Sub (H4TG-A) | main | 221.00 | 100.24 | 4.20 | 2.750 | 69.8 | 60 | gamma ray |
 | FJHA | FJHA | Hostile Single Knuckle Joint | main (knuckle) | 48.50 | 22.00 | 0.88 | 2.750 | 69.8 | 300 | flexible joint |
@@ -56,7 +56,7 @@ Serial numbers are not stored (not needed for tension). Weights in **lbs** as on
 `↳` = jewelry on the tool above (weight counted, length not counted).
 
 ### T15-HQC-HWST-JAR-SERPENTINE
-Diagram file: WP53-HQC-HWST-MFTJ-HSMHF.pdf — Total **2526.74 lbs (1146.11 kg)**, length **45.90 m**, max OD 5.000 in (127.0 mm), slowest tool 9 fpm. Diagram totals: 2526.74 lbs / 45.9 m ✔
+Diagram file: WP53-HQC-HWST-MFTJ-HSMHF.pdf — Total **2526.74 lbs (1146.11 kg)**, length **45.90 m**, max OD 5.000 in (127.0 mm), slowest tool 30 fpm. Diagram totals: 2526.74 lbs / 45.9 m ✔
 
 | # | Tool | Weight lbs | Length m | OD in |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ Diagram file: WP53-HQC-HWST-MFTJ-HSMHF.pdf — Total **2526.74 lbs (1146.11 kg)*
 | 15 | HSMHF – Hostile Serpentine Metal Hole Finder | 22.00 | 0.67 | 2.750 |
 
 ### T-15-HSFT-II-JAR_Chamber
-Diagram file: WP53-HSFT-II-MFTJ-CHAMBER-HSMHF.pdf — Total **1767.74 lbs (801.83 kg)**, length **30.27 m**, max OD 5.000 in (127.0 mm), slowest tool 9 fpm. Diagram totals: 1767.74 lbs / 30.27 m ✔
+Diagram file: WP53-HSFT-II-MFTJ-CHAMBER-HSMHF.pdf — Total **1767.74 lbs (801.83 kg)**, length **30.27 m**, max OD 5.000 in (127.0 mm), slowest tool 60 fpm. Diagram totals: 1767.74 lbs / 30.27 m ✔
 
 | # | Tool | Weight lbs | Length m | OD in |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@ Diagram file: WP53-HSFT-II-MFTJ-CHAMBER-HSMHF.pdf — Total **1767.74 lbs (801.8
 | 13 | HSMHF – Hostile Serpentine Metal Hole Finder | 22.00 | 0.67 | 2.750 |
 
 ### T-15-HSFT-I JAR CHAMBERS-SERPENTINE
-Diagram file: WP53-HSFT-I-MFTJ-CHAMBER-HSMHF.pdf — Total **1498.04 lbs (679.50 kg)**, length **27.49 m**, max OD 5.000 in (127.0 mm), slowest tool 9 fpm. Diagram totals: 1498.04 lbs / 27.49 m ✔
+Diagram file: WP53-HSFT-I-MFTJ-CHAMBER-HSMHF.pdf — Total **1498.04 lbs (679.50 kg)**, length **27.49 m**, max OD 5.000 in (127.0 mm), slowest tool 60 fpm. Diagram totals: 1498.04 lbs / 27.49 m ✔
 
 | # | Tool | Weight lbs | Length m | OD in |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ Diagram file: WP53-HSFT-I-MFTJ-CHAMBER-HSMHF.pdf — Total **1498.04 lbs (679.50
 | 14 | HSMHF – Hostile Serpentine Metal Hole Finder | 22.00 | 0.67 | 2.750 |
 
 ### T-15-HTC-JAR-SERPENTINE
-Diagram file: WP53-HTC-MFTJ-HSMHF.pdf — Total **1859.42 lbs (843.42 kg)**, length **32.49 m**, max OD 4.750 in (120.6 mm), slowest tool 9 fpm. Diagram totals: 1859.42 lbs / 32.49 m ✔
+Diagram file: WP53-HTC-MFTJ-HSMHF.pdf — Total **1859.42 lbs (843.42 kg)**, length **32.49 m**, max OD 4.750 in (120.6 mm), slowest tool 45 fpm. Diagram totals: 1859.42 lbs / 32.49 m ✔
 
 | # | Tool | Weight lbs | Length m | OD in |
 |---|---|---|---|---|
@@ -167,7 +167,7 @@ Diagram file: WP53-HTC-MFTJ-HSMHF.pdf — Total **1859.42 lbs (843.42 kg)**, len
 | 13 | HSMHF – Hostile Serpentine Metal Hole Finder | 22.00 | 0.67 | 2.750 |
 
 ### T-15-HWST- JAR-SERPENTINE
-Diagram file: WP53-HWST-MFTJ-HSMHF.pdf — Total **1342.46 lbs (608.93 kg)**, length **25.02 m**, max OD 5.000 in (127.0 mm), slowest tool 9 fpm. Diagram totals: 1342.46 lbs / 25.02 m ✔
+Diagram file: WP53-HWST-MFTJ-HSMHF.pdf — Total **1342.46 lbs (608.93 kg)**, length **25.02 m**, max OD 5.000 in (127.0 mm), slowest tool 30 fpm. Diagram totals: 1342.46 lbs / 25.02 m ✔
 
 | # | Tool | Weight lbs | Length m | OD in |
 |---|---|---|---|---|
