@@ -57,6 +57,8 @@ Service Type (Open Hole), Mnemonic, Supplier (Halliburton), Part No, TOT, Defaul
 | HSDL_M Pad | SDLP | Hostile Density Extendable Pad | **Overbody** (Service Type: All) | 0.78 | 65.00 | 0.000 | 4.750 (0.00) | – | 4.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSDL Rollover Sleeve | HROS | HSDL Rollover Sleeve | **Overbody** | 0.47 | 21.40 | 0.000 | 3.750 (0.00) | – | 3.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSDL Transition Sleeve | HDTS | HSDL Transition Sleeve | **Overbody** | 0.23 | 7.39 | 0.000 | 3.750 (0.00) | – | 3.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| Hostile Metal Standoff | HMSO | Hostile Tool Metal Standoff | **Overbody** | 0.30 | 8.80 | 0.000 | 3.750 (0.00) | – | 3.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | **Is Standoff ✔, Is Rigid ✔** |
+| HFWS Caged Standoff | HFCS | Hostile Full Wave Sonic Caged Metal and Rubber Standoff | **Overbody** | 0.41 | 7.94 | 0.000 | 5.000 (0.00) | 3.500 (0.23) | 5.000 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | **Is Standoff ✔, Is Rigid ✔** |
 
 Batch 1 (HRCH, HMCS, HPSU-II, H4TG-B, FJHA): all values match `docs/tool-library.md` (length, weight, OD).
 
@@ -83,6 +85,18 @@ Batch 6: HACRT_S, HEDS-O, SDLP, HROS, HDTS match the tool library ✔.
   (b) INSITE only uses OD (standoff from wall) and flags, (c) the overbody tools have no effect on friction at all.
   → Need a wheel tool and a metal standoff (HMSO-H / HSFO) screen to settle this; may also test in INSITE:
   same string with and without a wheel, compare tension.
+
+Batch 7: HMSO and HFCS match the tool library ✔.
+
+**Standoffs:** both have **Is Standoff ✔ and Is Rigid ✔**, Axial Friction still **100 %**.
+→ Conclusion so far: INSITE does **not** lower Axial Friction % for jewelry. The effect of standoffs most likely
+comes from the **flags + larger OD**: the standoff OD keeps the tool body off the wall (contact at the standoff,
+not along the tool), and **Is Rigid** makes the standoffed section stiff → used in the BHA bending / rigid-length
+check (explains the HWST string with 3 × HFCS caged standoffs giving "BHA starts bending … max length 14.55 m").
+Friction coefficient itself stays the section friction (0.30 / 0.25 etc.).
+- New app (proposal): keep the flags (Standoff, Rigid, Decentralizer, Roller, Knuckle, Jar, Centralizer);
+  Axial Friction % field kept (default 100) for future use, e.g. a roller/wheel with a lower value if the user wants.
+- Still open: a wheel tool (Is Roller?) – check if INSITE has one with a lower friction %.
 
 HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
 
