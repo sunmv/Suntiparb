@@ -42,12 +42,18 @@ Service Type (Open Hole), Mnemonic, Supplier (Halliburton), Part No, TOT, Defaul
 | HSFT UPR CHMBR-HUSC | HUSC | Upper Sample Chamber 0.9 gallon | HETS | 2.16 | 85.00 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSFT LWR CHMBR-HLSC | HLSC | Lower Sample Chamber 1.0 gallon | HETS | 2.14 | 85.00 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSFT J-Latch | HFTP | Hostile Formation Tester - J-Latch | HETS | 0.08 | 5.60 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSMHF | HSMHF | Hostile Serpentine Metal Hole Finder | General (Service Type: All) | 0.67 | 22.00 | 0.000 | 2.750 (0.00) | – | 3.000 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT Electronics-HFTE | HFTE | Hostile Formation Tester Electronics (HSFT-I) | HETS | 3.50 | 152.00 | 0.000 | 2.750 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT Hydraulics Sub-HFTH | HFTH | Hostile Formation Tester Hydraulics (HSFT-I) | HETS | 3.08 | 200.00 | 0.000 | 3.125 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT Pad Std-HFTP | HFTP | Hostile Formation Tester Pad - Standard (HSFT-I) | HETS | 1.96 | 100.00 | 0.000 | 3.125 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 
 Batch 1 (HRCH, HMCS, HPSU-II, H4TG-B, FJHA): all values match `docs/tool-library.md` (length, weight, OD).
 
 Batch 2 (HSFT tools): length, weight, OD all match `docs/tool-library.md` ✔. HSFT-II-E and HSFT-II have **max hole size 7.000 in** (min 4.000 in) – the only tools so far
 with a real hole-size limit (probe/packer reach). 8.5" open hole > 7.0" → the old app may warn/limit this;
-6-1/8" hole fits. HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
+6-1/8" hole fits. HSFT-I tools (HFTE, HFTH, HFTP pad) have the same 4.000–7.000 in range.
+Batch 3: HSMHF, HFTE, HFTH, HFTP match the tool library ✔. H4TG-B was sent again – identical to batch 1 ✔.
+HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
 
 ### Observations / open questions
 - **Axial Friction %** per tool: all main tools so far = 100 %. Jewelry (wheels, standoffs) probably has a lower
