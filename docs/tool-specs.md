@@ -37,8 +37,17 @@ Service Type (Open Hole), Mnemonic, Supplier (Halliburton), Part No, TOT, Defaul
 | HPSU-II | HPSU | HSFT-II - Hostile Power Supply Unit - 30K | HETS | 2.31 | 120.00 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | H4TG-B | H4TG | Hostile Quad Telemetry Gamma Sub | HETS | 4.20 | 221.00 | 0.000 | 3.125 (0.00) | – | 3.500 | 12.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | FJHA | FJHA | Hostile Single Knuckle Joint | General | 0.88 | 48.50 | 0.000 | 2.750 (0.00) | – | 2.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none (Is Knuckle **not** ticked) |
+| HSFT-II-E | HSFT | Hostile Formation Tester - II Electronics | HETS | 4.12 | 248.50 | 0.000 | 3.125 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT-II | HSFT | Hostile Formation Tester - II Hydraulics and Mandrel | HETS | 7.06 | 472.00 | 0.000 | 3.125 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT UPR CHMBR-HUSC | HUSC | Upper Sample Chamber 0.9 gallon | HETS | 2.16 | 85.00 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT LWR CHMBR-HLSC | HLSC | Lower Sample Chamber 1.0 gallon | HETS | 2.14 | 85.00 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSFT J-Latch | HFTP | Hostile Formation Tester - J-Latch | HETS | 0.08 | 5.60 | 0.000 | 3.125 (0.00) | – | 3.125 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 
-All values match `docs/tool-library.md` (length, weight, OD).
+Batch 1 (HRCH, HMCS, HPSU-II, H4TG-B, FJHA): all values match `docs/tool-library.md` (length, weight, OD).
+
+Batch 2 (HSFT tools): length, weight, OD all match `docs/tool-library.md` ✔. HSFT-II-E and HSFT-II have **max hole size 7.000 in** (min 4.000 in) – the only tools so far
+with a real hole-size limit (probe/packer reach). 8.5" open hole > 7.0" → the old app may warn/limit this;
+6-1/8" hole fits. HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
 
 ### Observations / open questions
 - **Axial Friction %** per tool: all main tools so far = 100 %. Jewelry (wheels, standoffs) probably has a lower
