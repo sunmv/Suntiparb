@@ -883,3 +883,30 @@ Requirements:
   (the 9 fpm in INSITE was a manual entry by the user, not a real limit).
 - **Decision:** speed warning is **OFF** for now (user). Keep the max log speed data in the library only.
 - User will send the spec of each tool next.
+
+## 9. Tool pictures (from INSITE ToolPictures folder)
+
+User uploaded `ToolPictures.zip` (INSITE picture library) and wants the new app to use these pictures in the
+tool string diagram.
+
+**What is in it**
+- 1,554 files, ~25 MB, ~775 tools. Format **.emz / .EMZ = gzip-compressed EMF** (Windows vector drawing).
+- Two files per tool: `<name>1.emz` = **shaded/colour** picture, `<name>2.emz` = **outline** (line-drawing) picture.
+- File name = the **"Picture" field** in Edit Tool Properties + `1`/`2`
+  (e.g. Picture `HSFT-II-UE_` → `HSFT-II-UE_1.emz`; `hwst` → `hwst1.emz`; `HostileToolMetalStandoff` → `HostileToolMetalStandoff1.emz`).
+- Generic pictures exist: `tool` (plain cylinder, used for HUSC/HLSC), `blank` (used for SDLP pad – shows nothing).
+- Pictures are **not to scale** – each is drawn on an A4 page. The app must scale each picture to the tool's real
+  length (and OD) when drawing the string.
+
+**Conversion check (done)** – all pictures for the tools in our strings found and converted OK
+(EMF → PNG/SVG with LibreOffice, then crop white border): HRCH, HMCS, HPSU-II, H4TG-B, FJHA, HSFT-II-E, HSFT-II,
+HUSC/HLSC, J-Latch, HSMHF, HFTE, HFTH, HFTP, HGNI, HDSN, HSDL, HSDL_M, HWST, HACRT, HACRT_S, HEDS-O, HROS, HDTS,
+HMSO, HFCS, JAR (26). SVG keeps it sharp at any zoom → best for the app.
+
+**Plan for the new app**
+- Each tool in the library has a `picture` field (same name as INSITE). Pictures stored as SVG in the app's
+  local data. Fallback = simple drawn cylinder from length + OD if no picture.
+- **Import pictures** button: user selects the INSITE ToolPictures folder or zip → app converts EMZ → SVG.
+- Pictures are Halliburton drawings → **not committed to this public GitHub repo** (repo is public). They stay on
+  the engineer's laptop / are imported locally. (Ask user before storing any in the repo.)
+- Diagram: overbody tools (standoff, decentraliser, sleeves) drawn **on top of** the main tool they sit on.
