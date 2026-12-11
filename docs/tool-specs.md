@@ -46,6 +46,11 @@ Service Type (Open Hole), Mnemonic, Supplier (Halliburton), Part No, TOT, Defaul
 | HSFT Electronics-HFTE | HFTE | Hostile Formation Tester Electronics (HSFT-I) | HETS | 3.50 | 152.00 | 0.000 | 2.750 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSFT Hydraulics Sub-HFTH | HFTH | Hostile Formation Tester Hydraulics (HSFT-I) | HETS | 3.08 | 200.00 | 0.000 | 3.125 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSFT Pad Std-HFTP | HFTP | Hostile Formation Tester Pad - Standard (HSFT-I) | HETS | 1.96 | 100.00 | 0.000 | 3.125 (0.00) | – | 4.000 | 7.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HGNI | HGNI_A | Hostile Gamma Neutron Instrument | HETS | 2.34 | 95.00 | 0.000 | 2.750 (0.00) | – | 2.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HDSN | HDSN-A | Hostile Dual Spaced Neutron | HETS | 1.91 | 86.00 | 0.000 | 2.750 (0.00) | – | 2.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSDL | HSDL_A | Hostile Spectral Density Instrument | HETS | 2.82 | 120.00 | 0.000 | 2.750 (0.00) | – | 2.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSDL_M | HSDL_M | Hostile Spectral Density Mandrel | HETS | 4.08 | 310.00 | 0.000 | 3.500 (0.00) | – | 3.500 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HWST | HWST | Hostile Wave Sonic Dipole Tool - 25K PSI | HETS | 12.53 | 595.00 | 0.000 | 2.750 (12.19) | 3.120 (8.23) | 4.750 | 12.250 | 0 / 0 | 0 | 0 | 100 / 100 | none (Is Rigid **not** ticked) |
 
 Batch 1 (HRCH, HMCS, HPSU-II, H4TG-B, FJHA): all values match `docs/tool-library.md` (length, weight, OD).
 
@@ -53,6 +58,11 @@ Batch 2 (HSFT tools): length, weight, OD all match `docs/tool-library.md` ✔. H
 with a real hole-size limit (probe/packer reach). 8.5" open hole > 7.0" → the old app may warn/limit this;
 6-1/8" hole fits. HSFT-I tools (HFTE, HFTH, HFTP pad) have the same 4.000–7.000 in range.
 Batch 3: HSMHF, HFTE, HFTH, HFTP match the tool library ✔. H4TG-B was sent again – identical to batch 1 ✔.
+Batch 4: HGNI, HDSN, HSDL, HSDL_M, HWST match the tool library ✔.
+HWST is the longest tool (12.53 m) and has two ODs (2.750 in at 12.19 m, 3.120 in at 8.23 m from bottom),
+min hole 4.750 / max 12.250 in. It is **not** flagged Is Rigid, yet the old app gave a bending error with HWST
+("BHA starts bending at 2020 m … max length 14.55 m") → the bending check probably treats the whole BHA as rigid
+(total length vs. hole/dogleg), not per-tool flags.
 HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
 
 ### Observations / open questions
