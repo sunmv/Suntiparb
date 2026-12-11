@@ -51,6 +51,7 @@ Service Type (Open Hole), Mnemonic, Supplier (Halliburton), Part No, TOT, Defaul
 | HSDL | HSDL_A | Hostile Spectral Density Instrument | HETS | 2.82 | 120.00 | 0.000 | 2.750 (0.00) | – | 2.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HSDL_M | HSDL_M | Hostile Spectral Density Mandrel | HETS | 4.08 | 310.00 | 0.000 | 3.500 (0.00) | – | 3.500 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HWST | HWST | Hostile Wave Sonic Dipole Tool - 25K PSI | HETS | 12.53 | 595.00 | 0.000 | 2.750 (12.19) | 3.120 (8.23) | 4.750 | 12.250 | 0 / 0 | 0 | 0 | 100 / 100 | none (Is Rigid **not** ticked) |
+| HACRT Instrument | HACRT | Array Compensated True Resistivity Instrument Section 20K | HETS | 3.31 | 50.00 | 0.000 | 2.790 (0.00) | 3.125 (0.03) | 4.250 | 12.250 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 
 Batch 1 (HRCH, HMCS, HPSU-II, H4TG-B, FJHA): all values match `docs/tool-library.md` (length, weight, OD).
 
@@ -63,6 +64,9 @@ HWST is the longest tool (12.53 m) and has two ODs (2.750 in at 12.19 m, 3.120 i
 min hole 4.750 / max 12.250 in. It is **not** flagged Is Rigid, yet the old app gave a bending error with HWST
 ("BHA starts bending at 2020 m … max length 14.55 m") → the bending check probably treats the whole BHA as rigid
 (total length vs. hole/dogleg), not per-tool flags.
+Batch 5: HACRT Instrument matches the tool library (50.00 lbs, 3.31 m, OD 2.790 in) ✔. OD2 3.125 in sits at
+0.03 m from bottom (connection collar). Library lists max OD 2.790 – the app should use the larger of OD1/OD2
+(3.125 in) for tool-fit checks.
 HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
 
 ### Observations / open questions
