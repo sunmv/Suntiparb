@@ -872,3 +872,12 @@ Requirements:
    (file) to share with another laptop. No shared central database needed.
    → App stores data locally on the laptop (works offline); export/import as a single file
    (tool library + tool strings; later also cables, fluids, wells).
+
+### Tool library – standard strings received
+- User sent Halliburton tool string diagrams (PDF) for the 5 standard strings: HQC-HWST, HSFT-II, HSFT-I, HTC, HWST.
+- Stored in **`docs/tool-library.md`** (37 tools + 5 strings; no serial numbers). All 5 string totals
+  (weight lbs, length m) reproduce the diagram totals exactly.
+- Rule confirmed: jewelry/overbody weight **is** added to total weight, but its length is **not** added.
+- Diagrams also give **max log speed per tool (fpm)** → new app can warn if cable speed > slowest tool
+  (e.g. MFT Jar 9 fpm, HWST 30 fpm, HSDL_M / HDSN 45 fpm, H4TG 60 fpm).
+- User will send the spec of each tool next.
