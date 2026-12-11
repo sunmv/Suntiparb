@@ -52,6 +52,11 @@ Service Type (Open Hole), Mnemonic, Supplier (Halliburton), Part No, TOT, Defaul
 | HSDL_M | HSDL_M | Hostile Spectral Density Mandrel | HETS | 4.08 | 310.00 | 0.000 | 3.500 (0.00) | – | 3.500 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 | HWST | HWST | Hostile Wave Sonic Dipole Tool - 25K PSI | HETS | 12.53 | 595.00 | 0.000 | 2.750 (12.19) | 3.120 (8.23) | 4.750 | 12.250 | 0 / 0 | 0 | 0 | 100 / 100 | none (Is Rigid **not** ticked) |
 | HACRT Instrument | HACRT | Array Compensated True Resistivity Instrument Section 20K | HETS | 3.31 | 50.00 | 0.000 | 2.790 (0.00) | 3.125 (0.03) | 4.250 | 12.250 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HACRT Sonde | HACRT_S | Array Compensated True Resistivity Sonde Section | HETS | 5.70 | 370.00 | 0.000 | 3.125 (0.00) | – | 4.250 | 12.250 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HDSN Bowspring Decentraliser | HEDS-O | Hostile Decentralizer Sub - Overbody (Part No 100011363, TOT LLS2LD0001) | **Overbody** (Service Type: All) | 1.49 | 6.60 | 0.000 | 3.750 (0.00) | – | 3.750 | 14.000 | 0 / 0 | 0 | 0 | 100 / 100 | **Is Decentralizer ✔**, Arm Width 1.50 in, Arm Count 1 |
+| HSDL_M Pad | SDLP | Hostile Density Extendable Pad | **Overbody** (Service Type: All) | 0.78 | 65.00 | 0.000 | 4.750 (0.00) | – | 4.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSDL Rollover Sleeve | HROS | HSDL Rollover Sleeve | **Overbody** | 0.47 | 21.40 | 0.000 | 3.750 (0.00) | – | 3.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
+| HSDL Transition Sleeve | HDTS | HSDL Transition Sleeve | **Overbody** | 0.23 | 7.39 | 0.000 | 3.750 (0.00) | – | 3.750 | 20.000 | 0 / 0 | 0 | 0 | 100 / 100 | none |
 
 Batch 1 (HRCH, HMCS, HPSU-II, H4TG-B, FJHA): all values match `docs/tool-library.md` (length, weight, OD).
 
@@ -67,6 +72,18 @@ min hole 4.750 / max 12.250 in. It is **not** flagged Is Rigid, yet the old app 
 Batch 5: HACRT Instrument matches the tool library (50.00 lbs, 3.31 m, OD 2.790 in) ✔. OD2 3.125 in sits at
 0.03 m from bottom (connection collar). Library lists max OD 2.790 – the app should use the larger of OD1/OD2
 (3.125 in) for tool-fit checks.
+Batch 6: HACRT_S, HEDS-O, SDLP, HROS, HDTS match the tool library ✔.
+
+**Important finding – jewelry / overbody tools:**
+- Jewelry tools have **Class = Overbody** (grey, fixed). This is how INSITE knows "add weight, not length".
+- The bowspring decentraliser (HEDS-O) is the first tool with a flag: **Is Decentralizer ✔**, Arm Width 1.50 in,
+  Arm Count 1. But its **Axial Friction is still 100 %** and SO force / normal force are **0**.
+- So the friction reduction is **not** stored as a lower Axial Friction % (at least not for decentraliser, pad,
+  sleeves). Possible explanations: (a) wheels/standoffs (Is Roller / Is Standoff) do have a lower %,
+  (b) INSITE only uses OD (standoff from wall) and flags, (c) the overbody tools have no effect on friction at all.
+  → Need a wheel tool and a metal standoff (HMSO-H / HSFO) screen to settle this; may also test in INSITE:
+  same string with and without a wheel, compare tension.
+
 HSFT-II shows extra tabs (Parameters, Output Records, Customer Variables) – not needed for tension.
 
 ### Observations / open questions
